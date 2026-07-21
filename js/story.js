@@ -79,6 +79,7 @@ function showMainMenu() {
   btns.appendChild(contBtn);
 
   btns.appendChild(UI.createBtn('INSIGNIAS', () => showBadgeGallery(showMainMenu)));
+  btns.appendChild(UI.createBtn('OPCIONES', () => PauseMenu.showConfig()));
   btns.appendChild(UI.createBtn('CREDITOS', showCredits));
 
   container.appendChild(btns);
@@ -130,7 +131,7 @@ function showAvatarSelection() {
 
     const avatarKey = 'avatar' + currentAvatar;
     // Mostrar saludo primero, luego reposo despues de 1.5s
-    UI.addChar(ASSETS.chars[avatarKey].saludo, 'preview', { left: '50%', height: '45%', bottom: '18%' });
+    UI.addChar(ASSETS.chars[avatarKey].saludo, 'preview', { left: '50%', height: '48%', bottom: '27%' });
     saludoTimer = setTimeout(() => {
       UI.updateChar('preview', ASSETS.chars[avatarKey].reposo);
     }, 1500);
@@ -172,7 +173,7 @@ function showNameInput() {
   bg.innerHTML = '<div style="width:100%;height:100%;background:radial-gradient(ellipse at 50% 30%,#1a0a2e,#050010)"></div>';
 
   // Avatar grande al lado izquierdo
-  UI.addChar(avatarSprites().reposo, 'avatar', { left: '22%', height: '42%', bottom: '15%' });
+  UI.addChar(avatarSprites().reposo, 'avatar', { left: '25%', height: '50%', bottom: '25%' });
 
   const ui = $ui();
   // Formulario al lado derecho
@@ -220,7 +221,7 @@ function showConfirmation() {
   ui.appendChild(topText);
 
   // Avatar centrado grande
-  UI.addChar(avatarSprites().saludo, 'avatar', { left: '50%', height: '46%', bottom: '20%' });
+  UI.addChar(avatarSprites().saludo, 'avatar', { left: '50%', height: '48%', bottom: '28%' });
 
   UI.addButtons([
     { text: 'COMENZAR HISTORIA', action: () => showInterlude(1, 'FASE 1', 'LA INVITACION', 'cuarto', startPhase1) },
@@ -257,6 +258,7 @@ function showInterlude(phase, title, subtitle, bgKey, nextFn) {
 
 // ===================== FASE 1: LA INVITACION =====================
 function startPhase1() {
+  Telemetry.startSession();
   GS.faseActual = 1;
   GS.escenaActual = 'fase1_inicio';
   SaveMgr.autoSave();
@@ -265,19 +267,19 @@ function startPhase1() {
   UI.setBg('cuarto');
   AudioMgr.playMusic('musicHabitacion');
 
-  UI.addChar(avatarSprites().leerCelular, 'player', { left: '45%', height: '30%', bottom: '15%' });
+  UI.addChar(avatarSprites().leerCelular, 'player', { left: '45%', height: '34%', bottom: '15%' });
 
   // Celular
-  const ch = $ch();
-  const cel = document.createElement('img');
-  cel.src = ASSETS.obj.celular;
-  cel.id = 'char-celular';
-  cel.className = 'char-sprite';
-  cel.style.cssText = 'left:55%;height:10%;bottom:35%;';
-  ch.appendChild(cel);
+  // const ch = $ch();
+  // const cel = document.createElement('img');
+  // cel.src = ASSETS.obj.celular;
+  // cel.id = 'char-celular';
+  // cel.className = 'char-sprite';
+  // cel.style.cssText = 'left:55%;height:10%;bottom:35%;';
+  // ch.appendChild(cel);
 
   setTimeout(() => {
-    FX.vibratePhone(cel);
+    // FX.vibratePhone(cel);
     AudioMgr.playSFX('sfxVibrar');
 
     setTimeout(() => {
@@ -302,7 +304,7 @@ function phase1_showPhone() {
 function phase1_thinking() {
   $ch().innerHTML = '';
   UI.setBg('cuarto');
-  UI.addChar(avatarSprites().pensar, 'player', { left: '45%', height: '30%', bottom: '15%' });
+  UI.addChar(avatarSprites().pensar, 'player', { left: '45%', height: '34%', bottom: '15%' });
 
   UI.showDialog(GS.nombreJugadora, 'Mis padres me han dicho que tenga cuidado con las fiestas.', () => {
     UI.showDialog(GS.nombreJugadora, 'Pero tambien quiero salir con mis amigas.', () => {
@@ -328,7 +330,7 @@ function phase1_accept() {
   clearAllLayers();
   UI.setBg('cuarto');
   UI.showPauseBtn();
-  UI.addChar(avatarSprites().hablar, 'player', { left: '45%', height: '30%', bottom: '15%' });
+  UI.addChar(avatarSprites().hablar, 'player', { left: '45%', height: '34%', bottom: '15%' });
 
   UI.showDialog(GS.nombreJugadora, 'Esta bien, ire un rato.', () => {
     UI.showPhone('JIMENA', [
@@ -336,7 +338,7 @@ function phase1_accept() {
       { text: 'Eso! Te espero alla.', received: true }
     ], () => {
       $ch().innerHTML = '';
-      UI.addChar(avatarSprites().caminar, 'player', { left: '45%', height: '30%', bottom: '15%' });
+      UI.addChar(avatarSprites().caminar, 'player', { left: '45%', height: '34%', bottom: '15%' });
       UI.showDialog('NARRADOR', N('{NOMBRE} decidio asistir a la fiesta. Durante la noche tendra que tomar decisiones importantes.'), () => {
         $ui().querySelectorAll('.dialog-box').forEach(el => el.remove());
         UI.addButtons([{ text: 'CONTINUAR', action: () => showInterlude(2, 'FASE 2', 'LA PRESION DEL GRUPO', 'fiesta', startPhase2) }]);
@@ -353,14 +355,14 @@ function phase1_reject() {
   clearAllLayers();
   UI.setBg('cuarto');
   UI.showPauseBtn();
-  UI.addChar(avatarSprites().hablar, 'player', { left: '45%', height: '30%', bottom: '15%' });
+  UI.addChar(avatarSprites().hablar, 'player', { left: '45%', height: '34%', bottom: '15%' });
 
   UI.showPhone('JIMENA', [
     { text: 'Gracias por invitarme, Jimena, pero hoy prefiero quedarme en casa.', sent: true },
     { text: 'Bueno, sera para otra vez.', received: true }
   ], () => {
     $ch().innerHTML = '';
-    UI.addChar(avatarSprites().sonreir, 'player', { left: '45%', height: '30%', bottom: '15%' });
+    UI.addChar(avatarSprites().sonreir, 'player', { left: '45%', height: '34%', bottom: '15%' });
 
     UI.showDialog('NARRADOR', N('{NOMBRE} decidio no asistir a la fiesta. Comprendio que no tenia que aceptar una invitacion solo por presion del grupo.'), () => {
       UI.showBadge('decision_consciente', () => {
@@ -373,6 +375,7 @@ function phase1_reject() {
 }
 
 function phase1_rejectEnding() {
+  Telemetry.send();
   clearAllLayers();
   const bg = $bg();
   bg.innerHTML = '<div style="width:100%;height:100%;background:radial-gradient(ellipse at 50% 30%,#1a0a2e,#050010)"></div>';
@@ -409,8 +412,8 @@ function startPhase2() {
   UI.setBg('fiesta');
   AudioMgr.playMusic('musicFiesta');
 
-  UI.addChar(avatarSprites().caminar, 'player', { left: '35%', height: '30%', bottom: '15%' });
-  UI.addChar(ASSETS.chars.jimena.saludando, 'jimena', { left: '60%', height: '30%', bottom: '15%' });
+  UI.addChar(avatarSprites().caminar, 'player', { left: '35%', height: '34%', bottom: '15%' });
+  UI.addChar(ASSETS.chars.jimena.saludando, 'jimena', { left: '60%', height: '34%', bottom: '15%' });
 
   UI.showDialog('JIMENA', N('{NOMBRE}! Pense que no vendrias.'), () => {
     UI.showDialog('JIMENA', 'Ven, estamos todos por aqui.', () => {
@@ -441,7 +444,7 @@ function phase2_drinkOffer() {
   UI.showDialog('JIMENA', 'Toma, es solo un trago.', () => {
     UI.showDialog('JIMENA', 'No pasa nada. Todos estan tomando.', () => {
       UI.showDialog(GS.nombreJugadora, 'No estoy segura.', () => {
-        UI.showThought('Se que el alcohol puede afectar mis decisiones. Pero Jimena esta insistiendo.', () => {
+        UI.showThought('Se que el alcohol puede afectar mis decisiones. Pero Jimena esta insistiendo. Me siento un poco presionada.', () => {
           phase2_decision();
         });
       });
@@ -466,8 +469,8 @@ function phase2_acceptDrink() {
   UI.showPauseBtn();
   AudioMgr.playMusic('musicFiesta');
 
-  UI.addChar(avatarSprites().aceptar, 'player', { left: '35%', height: '30%', bottom: '15%' });
-  UI.addChar(ASSETS.chars.jimena.sonriendo, 'jimena', { left: '60%', height: '30%', bottom: '15%' });
+  UI.addChar(avatarSprites().aceptar, 'player', { left: '35%', height: '34%', bottom: '15%' });
+  UI.addChar(ASSETS.chars.jimena.sonriendo, 'jimena', { left: '60%', height: '34%', bottom: '15%' });
 
   setTimeout(() => {
     UI.updateChar('player', avatarSprites().beber);
@@ -504,8 +507,8 @@ function phase2_rejectDrink() {
   UI.showPauseBtn();
   AudioMgr.playMusic('musicFiesta');
 
-  UI.addChar(avatarSprites().rechazar, 'player', { left: '35%', height: '30%', bottom: '15%' });
-  UI.addChar(ASSETS.chars.jimena.insistiendo, 'jimena', { left: '60%', height: '30%', bottom: '15%' });
+  UI.addChar(avatarSprites().rechazar, 'player', { left: '35%', height: '34%', bottom: '15%' });
+  UI.addChar(ASSETS.chars.jimena.insistiendo, 'jimena', { left: '60%', height: '34%', bottom: '15%' });
 
   UI.showDialog(GS.nombreJugadora, 'No, gracias. Prefiero no tomar.', () => {
     UI.showDialog('JIMENA', 'Segura? Solo es un trago.', () => {
@@ -541,8 +544,8 @@ function startPhase3() {
 
   if (GS.aceptoBebida) FX.setBlur(1);
 
-  UI.addChar(avatarSprites().reposo, 'player', { left: '30%', height: '30%', bottom: '15%' });
-  UI.addChar(ASSETS.chars.jimena.hablando, 'jimena', { left: '55%', height: '30%', bottom: '15%' });
+  UI.addChar(avatarSprites().reposo, 'player', { left: '30%', height: '34%', bottom: '15%' });
+  UI.addChar(ASSETS.chars.jimena.hablando, 'jimena', { left: '55%', height: '34%', bottom: '15%' });
 
   UI.showDialog('JIMENA', 'Ya es tarde. Tenemos que regresar.', () => {
     phase3_andresAppears();
@@ -550,7 +553,7 @@ function startPhase3() {
 }
 
 function phase3_andresAppears() {
-  UI.addChar(ASSETS.chars.andres.sosteniendo, 'andres', { left: '78%', height: '30%', bottom: '15%' });
+  UI.addChar(ASSETS.chars.andres.sosteniendo, 'andres', { left: '78%', height: '39%', bottom: '15%' });
 
   UI.showDialog('ANDRES', 'Yo las llevo. Mi carro esta aqui.', () => {
     UI.showDialog('JIMENA', 'Perfecto, asi llegamos rapido.', () => {
@@ -604,9 +607,9 @@ function phase3_getCar() {
   AudioMgr.playMusic('musicAuto');
   AudioMgr.playSFX('sfxPuerta');
 
-  UI.addChar(ASSETS.chars.andres.sentadoCarro, 'andres', { left: '70%', height: '30%', bottom: '15%' });
-  UI.addChar(avatarSprites().miedo, 'player', { left: '30%', height: '30%', bottom: '15%' });
-  UI.addChar(ASSETS.chars.jimena.preocupada, 'jimena', { left: '50%', height: '30%', bottom: '15%' });
+  // UI.addChar(ASSETS.chars.andres.sentadoCarro, 'andres', { left: '30%', height: '38%', bottom: '15%' });
+  // UI.addChar(avatarSprites().miedo, 'player', { left: '70%', height: '34%', bottom: '15%' });
+  // UI.addChar(ASSETS.chars.jimena.preocupada, 'jimena', { left: '50%', height: '34%', bottom: '15%' });
 
   FX.startSway(0.8);
 
@@ -672,6 +675,7 @@ function phase3_carEnding() {
 
   GS.finalAlcanzado = 'CONSECUENCIAS IRREVERSIBLES';
   SaveMgr.autoSave();
+  Telemetry.send();
 
   const ui = $ui();
   const panel = document.createElement('div');
@@ -709,10 +713,17 @@ function phase3_dontGetCar() {
 
   if (GS.aceptoBebida) FX.setBlur(1);
 
-  UI.addChar(avatarSprites().hablar, 'player', { left: '30%', height: '30%', bottom: '15%' });
-  UI.addChar(ASSETS.chars.jimena.sorprendida, 'jimena', { left: '55%', height: '30%', bottom: '15%' });
-  UI.addChar(ASSETS.chars.andres.hablando, 'andres', { left: '78%', height: '30%', bottom: '15%' });
+  UI.addChar(avatarSprites().pensar, 'player', { left: '30%', height: '34%', bottom: '15%' });
+  UI.addChar(ASSETS.chars.jimena.sorprendida, 'jimena', { left: '55%', height: '34%', bottom: '15%' });
+  UI.addChar(ASSETS.chars.andres.hablando, 'andres', { left: '78%', height: '34%', bottom: '15%' });
 
+  UI.showThought('Aunque Andres haya bebido un poco, podria ocurrir un accidente.', () => {
+    UI.updateChar('player', avatarSprites().hablar);
+    phase3_dontGetCar_talk();
+  });
+}
+
+function phase3_dontGetCar_talk() {
   UI.showDialog(GS.nombreJugadora, 'No voy a subir. Has estado tomando y no es seguro.', () => {
     UI.showDialog('ANDRES', 'Estoy bien, no exageres.', () => {
       UI.showDialog(GS.nombreJugadora, 'Prefiero llegar tarde, pero llegar segura.', () => {
@@ -761,9 +772,9 @@ function startPhase4() {
 
 // --- Ruta: acepto la bebida ---
 function phase4_withDrink() {
-  UI.addChar(avatarSprites().caminar, 'player', { left: '48%', height: '30%', bottom: '15%' });
-  UI.addChar(ASSETS.chars.madre.preocupada, 'madre', { left: '22%', height: '37%', bottom: '15%' });
-  UI.addChar(ASSETS.chars.padre.preocupado, 'padre', { left: '78%', height: '37%', bottom: '15%' });
+  UI.addChar(avatarSprites().caminar, 'player', { left: '32%', height: '34%', bottom: '15%' });
+  UI.addChar(ASSETS.chars.madre.preocupada, 'madre', { left: '65%', height: '47%', bottom: '15%' });
+  UI.addChar(ASSETS.chars.padre.preocupado, 'padre', { left: '83%', height: '47%', bottom: '15%' });
 
   UI.showDialog('MADRE', N('{NOMBRE}, nos preocupamos mucho.'), () => {
     UI.showDialog('MADRE', 'Notamos que has bebido.', () => {
@@ -815,9 +826,9 @@ function phase4_withDrink_badge() {
 
 // --- Ruta: rechazo la bebida ---
 function phase4_withoutDrink() {
-  UI.addChar(avatarSprites().sonreir, 'player', { left: '48%', height: '30%', bottom: '15%' });
-  UI.addChar(ASSETS.chars.madre.sonriendo, 'madre', { left: '22%', height: '37%', bottom: '15%' });
-  UI.addChar(ASSETS.chars.padre.reposando, 'padre', { left: '78%', height: '37%', bottom: '15%' });
+  UI.addChar(avatarSprites().sonreir, 'player', { left: '32%', height: '34%', bottom: '15%' });
+  UI.addChar(ASSETS.chars.madre.sonriendo, 'madre', { left: '65%', height: '47%', bottom: '15%' });
+  UI.addChar(ASSETS.chars.padre.reposando, 'padre', { left: '83%', height: '47%', bottom: '15%' });
 
   UI.showDialog('MADRE', 'Nos alegra que hayas llegado bien.', () => {
     UI.updateChar('padre', ASSETS.chars.padre.hablando);
@@ -871,6 +882,7 @@ function phase4_withoutDrink_badge() {
 
 // ===================== MENSAJES FINALES =====================
 function showFinalMessages() {
+  Telemetry.send();
   clearAllLayers();
   FX.resetFilters();
   AudioMgr.playMusic('musicFinalPositivo');

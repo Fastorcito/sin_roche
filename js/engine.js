@@ -12,7 +12,7 @@ const ASSETS = {
     fiesta: A+'Escenarios/Fiesta.png',
     casaAfuera: A+'Escenarios/Casa afuera.png',
     estacionamiento: A+'Escenarios/Estacionamiento.png',
-    interiorAuto: A+'Escenarios/Interior de Auto.jpeg',
+    interiorAuto: A+'Escenarios/Interior de Auto.png',
     noticiero: A+'Escenarios/Noticiero.jpeg',
     sala: A+'Escenarios/Sala.png',
     calle: A+'Escenarios/Calle.png',
@@ -25,7 +25,7 @@ const ASSETS = {
       caminar: A+'Personajes/Avatar 1/avatar 1 caminar.png',
       hablar: A+'Personajes/Avatar 1/avatar 1 hablar.png',
       pensar: A+'Personajes/Avatar 1/avatar 1 pensar.png',
-      dudar: A+'Personajes/Avatar 1/avatar 2 dudar.png',
+      dudar: A+'Personajes/Avatar 1/avatar 1 dudar.png',
       aceptar: A+'Personajes/Avatar 1/avatar 1 aceptar.png',
       rechazar: A+'Personajes/Avatar 1/avatar 1 rechazar.png',
       beber: A+'Personajes/Avatar 1/avatar 1 beber.png',
@@ -49,20 +49,20 @@ const ASSETS = {
       caminar: A+'Personajes/Avatar 2/avatar 2 caminar.png',
       hablar: A+'Personajes/Avatar 2/avatar 2 hablar.png',
       pensar: A+'Personajes/Avatar 2/avatar 2 pensar.png',
-      dudar: A+'Personajes/Avatar 2/avatar 2 dudar..png',
+      dudar: A+'Personajes/Avatar 2/avatar 2 dudar.png',
       aceptar: A+'Personajes/Avatar 2/avatar 2 aceptar.png',
-      rechazar: A+'Personajes/Avatar 2/avatar 2 rechazar .png',
+      rechazar: A+'Personajes/Avatar 2/avatar 2 rechazar.png',
       beber: A+'Personajes/Avatar 2/avatar 2 beber.png',
       sostenerVaso: A+'Personajes/Avatar 2/avatar 2 sostener vaso.png',
       tomarAgua: A+'Personajes/Avatar 2/avatar 2 tomar agua.png',
       mareoLeve: A+'Personajes/Avatar 2/avatar 2 mareo leve.png',
-      mareoIntenso: A+'Personajes/Avatar 2/avatar  2 mareo intenso.png',
+      mareoIntenso: A+'Personajes/Avatar 2/avatar 2 mareo intenso.png',
       sorpresa: A+'Personajes/Avatar 2/avatar 2 sorpresa.png',
       miedo: A+'Personajes/Avatar 2/avatar 2 miedo.png',
       calmarse: A+'Personajes/Avatar 2/avatar 2 calmarse.png',
       llamar: A+'Personajes/Avatar 2/avatar 2 llamar por telefono.png',
       leerCelular: A+'Personajes/Avatar 2/avatar 2 leer celular.png',
-      reflexionar: A+'Personajes/Avatar 2/avatar 2 reflexinar .png',
+      reflexionar: A+'Personajes/Avatar 2/avatar 2 reflexionar.png',
       sonreir: A+'Personajes/Avatar 2/avatar 2 sonreir.png',
       finalPositivo: A+'Personajes/Avatar 2/avatar 2 final positivo.png',
       saludo: A+'Personajes/Avatar 2/avatar 2 saludo.png'
@@ -139,32 +139,32 @@ const ASSETS = {
   },
   // UI generada por CSS puro - sin assets de interfaz
   sound: {
-    musicMenu: A+'Sonido/Música del menú.mp3',
-    musicHabitacion: A+'Sonido/Musica tranquila de la habitación.mp3',
-    musicFiesta: A+'Sonido/Música de la fiesta.mp3',
-    musicReflexion: A+'Sonido/Musica de reflexión.mp3',
-    musicFinalPositivo: A+'Sonido/Música de final positivo.mp3',
-    musicFinalRiesgo: A+'Sonido/Música de final de riesgo.mp3',
-    musicAvatar: A+'Sonido/Música de selección de avatar.mp3',
-    musicEstacionamiento: A+'Sonido/Música de final de riesgo.mp3',
-    musicAuto: A+'Sonido/Música de final de riesgo.mp3',
-    sfxClic: A+'Sonido/Sonido de clic de botón.mp3',
-    sfxNotificacion: A+'Sonido/Sonido de notificación del celular.mp3',
+    musicMenu: A+'Sonido/Musica del menu.mp3',
+    musicHabitacion: A+'Sonido/Musica tranquila de la habitacion.mp3',
+    musicFiesta: A+'Sonido/Musica de la fiesta.mp3',
+    musicReflexion: A+'Sonido/Musica de reflexion.mp3',
+    musicFinalPositivo: A+'Sonido/Musica de final positivo.mp3',
+    musicFinalRiesgo: A+'Sonido/Musica de final de riesgo.mp3',
+    musicAvatar: A+'Sonido/Musica de seleccion de avatar.mp3',
+    musicEstacionamiento: A+'Sonido/Musica de final de riesgo.mp3',
+    musicAuto: A+'Sonido/Musica de final de riesgo.mp3',
+    sfxClic: A+'Sonido/Sonido de clic de boton.mp3',
+    sfxNotificacion: A+'Sonido/Sonido de notificacion del celular.mp3',
     sfxInsignia: A+'Sonido/Sonido de insignia desbloqueada.mp3',
-    sfxXP: A+'Sonido/Sonido de obtención de XP.mp3',
+    sfxXP: A+'Sonido/Sonido de obtencion de XP.mp3',
     sfxAlerta: A+'Sonido/Sonido de alerta.mp3',
-    sfxConversacion: A+'Sonido/Sonido ambiental de conversación.mp3',
+    sfxConversacion: A+'Sonido/Sonido ambiental de conversacion.mp3',
     sfxAutoChoque: A+'Sonido/Sonido de auto chocando.mp3',
     sfxBocina: A+'Sonido/Sonido de bocina de auto.mp3',
     sfxDiscusion: A+'Sonido/Sonido de personas discutiendo.mp3',
-    sfxArrow: A+'Sonido/Sonido de clic de botón.mp3',
+    sfxArrow: A+'Sonido/Sonido de clic de boton.mp3',
     sfxAvatarConfirm: A+'Sonido/Sonido de insignia desbloqueada.mp3',
-    sfxVibrar: A+'Sonido/Sonido de notificación del celular.mp3',
-    sfxMensaje: A+'Sonido/Sonido de notificación del celular.mp3',
+    sfxVibrar: A+'Sonido/Sonido de notificacion del celular.mp3',
+    sfxMensaje: A+'Sonido/Sonido de notificacion del celular.mp3',
     sfxTransicion: A+'Sonido/Sonido de alerta.mp3',
-    sfxFiesta: A+'Sonido/Sonido ambiental de conversación.mp3',
-    sfxLlaves: A+'Sonido/Sonido de clic de botón.mp3',
-    sfxPuerta: A+'Sonido/Sonido de clic de botón.mp3',
+    sfxFiesta: A+'Sonido/Sonido ambiental de conversacion.mp3',
+    sfxLlaves: A+'Sonido/Sonido de clic de boton.mp3',
+    sfxPuerta: A+'Sonido/Sonido de clic de boton.mp3',
     sfxMotor: A+'Sonido/Sonido de bocina de auto.mp3',
     sfxFreno: A+'Sonido/Sonido de auto chocando.mp3',
     sfxFundido: A+'Sonido/Sonido de alerta.mp3'
@@ -198,7 +198,9 @@ let GS = {
   xpTotal: 0,
   insigniasDesbloqueadas: [],
   faseActual: 0,
-  escenaActual: ''
+  escenaActual: '',
+  partidaId: null,
+  inicioTimestamp: null
 };
 
 function resetGameState() {
@@ -212,7 +214,9 @@ function resetGameState() {
     xpTotal: 0,
     insigniasDesbloqueadas: [],
     faseActual: 0,
-    escenaActual: ''
+    escenaActual: '',
+    partidaId: null,
+    inicioTimestamp: null
   };
   SaveMgr.clear();
 }
@@ -743,6 +747,63 @@ const SaveMgr = {
 
   clear() {
     try { localStorage.removeItem(this.KEY); } catch(e) {}
+  }
+};
+
+// ===================== MODULO TELEMETRIA =====================
+// Envia los datos de cada partida a Google Sheets (via Apps Script).
+// Pega aqui la URL de tu implementacion de Apps Script (termina en /exec).
+const Telemetry = {
+  URL: 'https://script.google.com/macros/s/AKfycbywx9J2MeaHyStaQZg4E1L9znykJTFcQaQxH49yY4SwnnOUK_PjpirRIKjZ90hKaEZTCg/exec',
+
+  // Se llama al iniciar la historia. Genera un ID unico de partida
+  // y registra la hora de inicio (solo la primera vez).
+  startSession() {
+    if (!GS.partidaId) {
+      GS.partidaId = 'P-' + Date.now().toString(36).toUpperCase() + '-' +
+                     Math.random().toString(36).slice(2, 6).toUpperCase();
+      GS.inicioTimestamp = Date.now();
+      SaveMgr.autoSave();
+    }
+  },
+
+  _siNo(v) {
+    if (v === null || v === undefined) return '';
+    return v ? 'SI' : 'NO';
+  },
+
+  // Se llama al llegar a un final. Envia una fila a la hoja de calculo.
+  send() {
+    if (!this.URL || this.URL.indexOf('http') !== 0) return;
+
+    const dur = GS.inicioTimestamp
+      ? Math.round((Date.now() - GS.inicioTimestamp) / 1000)
+      : '';
+
+    const insignias = GS.insigniasDesbloqueadas.map(id => {
+      const b = BADGES_DATA.find(x => x.id === id);
+      return b ? b.name : id;
+    }).join(' | ');
+
+    const payload = {
+      partidaId: GS.partidaId || '',
+      nombre: GS.nombreJugadora || '',
+      avatar: GS.avatarSeleccionado || '',
+      duracionSegundos: dur,
+      xp: GS.xpTotal,
+      insignias: insignias,
+      aceptoInvitacion: this._siNo(GS.aceptoInvitacion),
+      aceptoBebida: this._siNo(GS.aceptoBebida),
+      decisionAuto: GS.decisionAuto || '',
+      final: GS.finalAlcanzado || ''
+    };
+
+    fetch(this.URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    }).catch(() => {});
   }
 };
 
