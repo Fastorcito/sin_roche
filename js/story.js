@@ -188,7 +188,7 @@ function showNameInput() {
   const btns = document.createElement('div');
   btns.style.cssText = 'display:flex;gap:18px;margin-top:4%;flex-wrap:wrap;justify-content:center';
   btns.appendChild(UI.createBtn('VOLVER', showAvatarSelection));
-  btns.appendChild(UI.createBtn('CONTINUAR', () => {
+  const continueBtn = UI.createBtn('CONTINUAR', () => {
     const input = document.getElementById('name-input');
     const name = (input.value || '').trim().toUpperCase();
     if (name.length < 2) {
@@ -198,9 +198,11 @@ function showNameInput() {
     GS.nombreJugadora = name;
     SaveMgr.autoSave();
     showConfirmation();
-  }));
+  });
+  btns.appendChild(continueBtn);
   container.appendChild(btns);
   ui.appendChild(container);
+  container.querySelector('#name-input').onkeydown = e => { if (e.key === 'Enter') continueBtn.click(); };
 
   setTimeout(() => { const inp = document.getElementById('name-input'); if (inp) inp.focus(); }, 200);
 }

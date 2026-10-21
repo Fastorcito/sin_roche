@@ -310,11 +310,11 @@ const UI = {
 
     let i = 0, done = false, interval = null;
     function complete() {
-      if (!done) { done = true; if (interval) clearInterval(interval); textEl.textContent = text; }
+      if (!done) { done = true; if (interval) clearInterval(interval); textEl.textContent = text; box.classList.add('done'); }
     }
     interval = setInterval(() => {
       if (i < text.length) { textEl.textContent += text.charAt(i); i++; }
-      else { clearInterval(interval); done = true; }
+      else { clearInterval(interval); done = true; box.classList.add('done'); }
     }, 28);
 
     box.onclick = function() {
@@ -324,8 +324,8 @@ const UI = {
     };
   },
 
-  // Pensamiento
-  showThought(text, onDone) {
+  // Pensamiento (nube encima del personaje)
+  showThought(text, onDone, charId) {
     const ui = $ui();
     ui.querySelectorAll('.dialog-box,.thought-box').forEach(el => el.remove());
 
@@ -334,7 +334,16 @@ const UI = {
     const textEl = document.createElement('div');
     textEl.className = 'thought-text';
     box.appendChild(textEl);
+    const tail = document.createElement('span');
+    tail.className = 'thought-tail';
+    box.appendChild(tail);
+
+    // Medir con el texto completo para que la nube no cambie de tamano al escribir
+    textEl.textContent = text;
     ui.appendChild(box);
+    textEl.style.minHeight = textEl.offsetHeight + 'px';
+    UI.placeThought(box, charId || 'player');
+    textEl.textContent = '';
 
     let i = 0, done = false, interval = null;
     interval = setInterval(() => {
@@ -347,6 +356,32 @@ const UI = {
       if (!done) { done = true; clearInterval(interval); textEl.textContent = text; }
       else { box.remove(); if (onDone) onDone(); }
     };
+  },
+
+  // Ubica la nube sobre la cabeza del personaje, sin salirse de la pantalla
+  placeThought(box, charId) {
+    const sprite = document.getElementById('char-' + charId);
+    if (!sprite || sprite.style.display === 'none') { box.classList.add('no-anchor'); return; }
+
+    const ui = $ui();
+    const gw = ui.clientWidth, gh = ui.clientHeight;
+    const bw = box.offsetWidth, bh = box.offsetHeight;
+    const charX = parseFloat(sprite.style.left);
+    const headTop = parseFloat(sprite.style.bottom) + parseFloat(sprite.style.height);
+
+    // Correr la nube hacia dentro si se sale por los lados
+    const half = bw / 2 / gw * 100, margin = 2;
+    const center = Math.min(Math.max(charX, half + margin), 100 - half - margin);
+    // Limitar por arriba
+    const bottom = Math.min(headTop + 6, 100 - bh / gh * 100 - 4);
+
+    box.style.left = center + '%';
+    box.style.bottom = bottom + '%';
+
+    // La cola sigue apuntando al personaje aunque la nube se haya corrido
+    const tailX = Math.min(Math.max(50 + (charX - center) / 100 * gw / bw * 100, 10), 90);
+    box.querySelector('.thought-tail').style.left = tailX + '%';
+    box.style.transformOrigin = tailX + '% 100%';
   },
 
   // Pantalla del celular
@@ -467,6 +502,7 @@ const UI = {
       AudioMgr.playSFX('sfxClic');
       if (action) action();
     };
+    btn.onmouseenter = () => Input.select(btn);
     return btn;
   },
 
@@ -918,6 +954,111 @@ const PauseMenu = {
   }
 };
 
+// ===================== MODULO TECLADO =====================
+// Enter / Espacio / Flecha derecha: avanzar dialogo o activar boton
+// Flechas / WASD: mover la seleccion entre botones
+// Escape: pausa
+const Input = {
+  // Capa que esta encima y recibe las teclas
+  _scope() {
+    return document.getElementById('confirm-exit') ||
+           document.getElementById('config-overlay') ||
+           document.getElementById('pause-overlay') ||
+           $ui();
+  },
+
+  _items(scope) {
+    return Array.from(scope.querySelectorAll('.game-btn,.config-slider'))
+      .filter(el => !el.classList.contains('disabled') && el.offsetParent !== null);
+  },
+
+  select(el) {
+    document.querySelectorAll('.selected').forEach(s => s.classList.remove('selected'));
+    if (el) el.classList.add('selected');
+  },
+
+  _escape() {
+    const confirmEl = document.getElementById('confirm-exit');
+    if (confirmEl) { confirmEl.remove(); return true; }
+    const config = document.getElementById('config-overlay');
+    if (config) { config.remove(); return true; }
+    if (PauseMenu._active) { PauseMenu.hide(); return true; }
+    if (document.querySelector('.pause-btn')) { AudioMgr.playSFX('sfxClic'); PauseMenu.show(); return true; }
+    return false;
+  },
+
+  handle(key) {
+    if (key === 'Escape') return Input._escape();
+
+    const scope = Input._scope();
+    const isNext = key === 'Enter' || key === ' ' || key === 'ArrowRight';
+
+    // Dialogo o pensamiento en pantalla: solo se puede avanzar
+    if (scope === $ui()) {
+      const talk = scope.querySelector('.dialog-box,.thought-box');
+      if (talk) {
+        if (isNext) { talk.click(); return true; }
+        return false;
+      }
+    }
+
+    const k = key.length === 1 ? key.toLowerCase() : key;
+    const isLeft = k === 'ArrowLeft' || k === 'a';
+    const isRight = k === 'ArrowRight' || k === 'd';
+
+    // Seleccion de avatar
+    if (isLeft || isRight) {
+      const arrow = scope.querySelector(isLeft ? '.arrow-btn.left' : '.arrow-btn.right');
+      if (arrow) { arrow.click(); return true; }
+    }
+
+    const items = Input._items(scope);
+    if (!items.length) return false;
+    const sel = items.find(el => el.classList.contains('selected'));
+
+    // Volumen en configuracion
+    if (sel && sel.classList.contains('config-slider') && (isLeft || isRight)) {
+      sel.value = Math.max(0, Math.min(100, +sel.value + (isRight ? 10 : -10)));
+      sel.dispatchEvent(new Event('input'));
+      return true;
+    }
+
+    if (k === 'Enter' || k === ' ') {
+      if (sel) { if (sel.classList.contains('game-btn')) sel.click(); return true; }
+      const btns = items.filter(el => el.classList.contains('game-btn'));
+      // Con un solo boton se activa directo; con varios, el primer Enter solo selecciona
+      if (btns.length === 1) btns[0].click();
+      else Input.select(items[0]);
+      return true;
+    }
+
+    const isUp = k === 'ArrowUp' || k === 'w' || isLeft;
+    const isDown = k === 'ArrowDown' || k === 's' || isRight;
+    if (isUp || isDown) {
+      if (!sel) { Input.select(items[isUp ? items.length - 1 : 0]); }
+      else {
+        const idx = (items.indexOf(sel) + (isUp ? -1 : 1) + items.length) % items.length;
+        Input.select(items[idx]);
+      }
+      AudioMgr.playSFX('sfxArrow');
+      return true;
+    }
+    return false;
+  },
+
+  onKey(e) {
+    if (e.repeat) return;
+    const t = e.target;
+    if (t && t.tagName === 'INPUT') {
+      if (t.type !== 'range') return;
+      // El slider enfocado maneja sus propias flechas izquierda/derecha
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') return;
+      t.blur();
+    }
+    if (Input.handle(e.key)) e.preventDefault();
+  }
+};
+
 // ===================== LIMPIEZA GLOBAL =====================
 function clearAllLayers() {
   UI.clearAll();
@@ -933,6 +1074,7 @@ function clearAllLayers() {
 // ===================== INICIALIZACION =====================
 document.addEventListener('DOMContentLoaded', () => {
   AudioMgr.loadVolumeSettings();
+  document.addEventListener('keydown', Input.onKey);
   if (typeof showLoadingScreen === 'function') {
     showLoadingScreen();
   }
