@@ -261,6 +261,12 @@ function showInterlude(phase, title, subtitle, bgKey, nextFn) {
 // ===================== FASE 1: LA INVITACION =====================
 function startPhase1() {
   Telemetry.startSession();
+  // Cada recorrido registra sus propias decisiones. El ID y las insignias
+  // se conservan; Apps Script acumula las seis opciones entre sus finales.
+  GS.aceptoInvitacion = null;
+  GS.aceptoBebida = null;
+  GS.decisionAuto = null;
+  GS.finalAlcanzado = '';
   GS.faseActual = 1;
   GS.escenaActual = 'fase1_inicio';
   SaveMgr.autoSave();
