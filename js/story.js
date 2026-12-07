@@ -546,8 +546,6 @@ function startPhase3() {
   UI.setBg('estacionamiento');
   AudioMgr.playMusic('musicEstacionamiento');
 
-  if (GS.aceptoBebida) FX.setBlur(1);
-
   UI.addChar(avatarSprites().reposo, 'player', { left: '30%', height: '34%', bottom: '15%' });
   UI.addChar(ASSETS.chars.jimena.hablando, 'jimena', { left: '55%', height: '34%', bottom: '15%' });
 
@@ -714,8 +712,6 @@ function phase3_dontGetCar() {
   UI.setBg('estacionamiento');
   UI.showPauseBtn();
   AudioMgr.playMusic('musicReflexion');
-
-  if (GS.aceptoBebida) FX.setBlur(1);
 
   UI.addChar(avatarSprites().pensar, 'player', { left: '30%', height: '34%', bottom: '15%' });
   UI.addChar(ASSETS.chars.jimena.sorprendida, 'jimena', { left: '55%', height: '34%', bottom: '15%' });
