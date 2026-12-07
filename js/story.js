@@ -399,11 +399,7 @@ function phase1_rejectEnding() {
 
   const btns = document.createElement('div');
   btns.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:18px';
-  btns.appendChild(UI.createBtn('EXPLORAR OTRA DECISION', () => {
-    clearAllLayers();
-    FX.clearFade();
-    startPhase1();
-  }));
+  btns.appendChild(UI.createBtn('EXPLORAR OTRA DECISION', exploreAnotherDecision));
   btns.appendChild(UI.createBtn('NUEVA PARTIDA', () => { resetGameState(); showAvatarSelection(); }));
   btns.appendChild(UI.createBtn('MENU PRINCIPAL', showMainMenu));
   panel.appendChild(btns);
@@ -985,11 +981,7 @@ function showResults() {
   const btns = document.createElement('div');
   btns.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:3%';
   btns.appendChild(UI.createBtn('VER INSIGNIAS', () => showBadgeGallery(showResults)));
-  btns.appendChild(UI.createBtn('EXPLORAR OTRA DECISION', () => {
-    clearAllLayers();
-    FX.clearFade();
-    startPhase1();
-  }));
+  btns.appendChild(UI.createBtn('EXPLORAR OTRA DECISION', exploreAnotherDecision));
   btns.appendChild(UI.createBtn('NUEVA PARTIDA', () => { resetGameState(); showAvatarSelection(); }));
   btns.appendChild(UI.createBtn('MENU PRINCIPAL', showMainMenu));
   screen.appendChild(btns);
@@ -997,8 +989,19 @@ function showResults() {
   ui.appendChild(screen);
 }
 
+// Comparte el mismo regreso al inicio desde los finales y las insignias.
+function exploreAnotherDecision() {
+  if (!GS.partidaId) return;
+  clearAllLayers();
+  FX.clearFade();
+  FX.resetFilters();
+  startPhase1();
+}
+
 // ===================== GALERIA DE INSIGNIAS =====================
 function showBadgeGallery(returnFn) {
+  // Al entrar desde el menu tras recargar, recupera tambien el ID guardado.
+  if (!GS.partidaId) SaveMgr.load();
   clearAllLayers();
 
   const bg = $bg();
@@ -1035,7 +1038,11 @@ function showBadgeGallery(returnFn) {
   gallery.appendChild(grid);
 
   const bc = document.createElement('div');
-  bc.style.cssText = 'text-align:center;margin-top:3%';
+  bc.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:18px;margin-top:3%';
+  const exploreBtn = UI.createBtn('EXPLORAR OTRA DECISION', exploreAnotherDecision);
+  if (!GS.partidaId) exploreBtn.classList.add('disabled');
+  exploreBtn.setAttribute('aria-disabled', String(!GS.partidaId));
+  bc.appendChild(exploreBtn);
   bc.appendChild(UI.createBtn('VOLVER', returnFn || showMainMenu));
   gallery.appendChild(bc);
 
